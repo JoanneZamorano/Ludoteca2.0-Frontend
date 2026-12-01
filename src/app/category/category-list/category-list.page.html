@@ -1,34 +1,97 @@
 <div class="container">
     <h1>Listado de Categorías</h1>
 
+    <div class="filters">
+
+        <mat-form-field>
+            <mat-label>Categoría</mat-label>
+
+            <mat-select [(ngModel)]="selectedCategoryName" name="categoryFilter">
+                <mat-option value="">Todas</mat-option>
+                <mat-option value="GAME">Juego</mat-option>
+                <mat-option value="BOOK">Libro</mat-option>
+                <mat-option value="MOVIE">Película</mat-option>
+                <mat-option value="MUSIC">Música</mat-option>
+            </mat-select>
+
+        </mat-form-field>
+
+        <div class="buttons">
+            <button mat-stroked-button (click)="clearFilters()">
+                Limpiar
+            </button>
+
+            <button mat-flat-button color="primary" (click)="filter()">
+                Filtrar
+            </button>
+        </div>
+
+    </div>
+
     <mat-table [dataSource]="dataSource">
+
         <ng-container matColumnDef="id">
-            <mat-header-cell *matHeaderCellDef> Identificador </mat-header-cell>
-            <mat-cell *matCellDef="let element"> {{element.id}} </mat-cell>
+            <mat-header-cell *matHeaderCellDef>
+                Identificador
+            </mat-header-cell>
+
+            <mat-cell *matCellDef="let element">
+                {{element.id}}
+            </mat-cell>
         </ng-container>
 
         <ng-container matColumnDef="name">
-            <mat-header-cell *matHeaderCellDef> Nombre categoría  </mat-header-cell>
-            <mat-cell *matCellDef="let element"> {{element.name}} </mat-cell>
+            <mat-header-cell *matHeaderCellDef>
+                Categoría
+            </mat-header-cell>
+
+            <mat-cell *matCellDef="let element">
+                {{element.name}}
+            </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="subcategory">
+            <mat-header-cell *matHeaderCellDef>
+                Subcategoría
+            </mat-header-cell>
+
+            <mat-cell *matCellDef="let element">
+                {{element.subcategory}}
+            </mat-cell>
         </ng-container>
 
         <ng-container matColumnDef="action">
             <mat-header-cell *matHeaderCellDef></mat-header-cell>
+
             <mat-cell *matCellDef="let element">
-                <button mat-icon-button color="primary" (click)="editCategory(element)">
+
+                <button mat-icon-button color="primary"
+                        (click)="editCategory(element)">
                     <mat-icon>edit</mat-icon>
                 </button>
-                <button mat-icon-button color="accent" (click)="deleteCategory(element)">
+
+                <button mat-icon-button color="accent"
+                        (click)="deleteCategory(element)">
                     <mat-icon>clear</mat-icon>
                 </button>
+
             </mat-cell>
         </ng-container>
 
-        <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></mat-header-row>
-        <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+        <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true">
+        </mat-header-row>
+
+        <mat-row *matRowDef="let row; columns: displayedColumns;">
+        </mat-row>
+
     </mat-table>
 
     <div class="buttons">
-        <button mat-flat-button color="primary" (click)="createCategory()">Nueva categoría</button>
-    </div>   
+        <button mat-flat-button
+                color="primary"
+                (click)="createCategory()">
+            Nueva categoría
+        </button>
+    </div>
+
 </div>
