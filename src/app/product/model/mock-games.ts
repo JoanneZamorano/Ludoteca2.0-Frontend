@@ -1,6 +1,6 @@
-import { Game } from "./Game";
+import { Product } from "./Product";
 
-export const GAME_DATA: Game[] = [
+export const GAME_DATA: Product[] = [
     {
         id: 1,
         title: 'Juego 1',

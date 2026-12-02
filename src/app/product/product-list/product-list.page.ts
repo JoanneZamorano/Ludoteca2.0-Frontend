@@ -1,8 +1,8 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { GameEditComponent } from '../game-edit/game-edit';
-import { GameService } from '../game';
-import { Game } from '../model/Game';
+import { ProductEditComponent } from '../product-edit/product-edit';
+import { ProductService } from '../product';
+import { Product } from '../model/Product';
 import { CategoryService } from '../../category/category.service';
 import { Category } from '../../category/model/category';
 import { CommonModule } from '@angular/common';
@@ -13,10 +13,10 @@ import { FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { GameItemComponent } from './game-item/game-item';
+import { ProductItemComponent } from './product-item/product-item';
 
 @Component({
-    selector: 'app-game-list',
+    selector: 'app-product-list',
     standalone: true,
     imports: [
         MatButtonModule,
@@ -27,23 +27,23 @@ import { GameItemComponent } from './game-item/game-item';
         MatFormFieldModule,
         MatInputModule,
         MatSelectModule,
-        GameItemComponent
+        ProductItemComponent
     ],
-    templateUrl: './game-list.page.html',
-    styleUrl: './game-list.page.scss',
+    templateUrl: './product-list.page.html',
+    styleUrl: './product-list.page.scss',
 })
-export class GameListPage implements OnInit {
+export class ProductListPage implements OnInit {
     protected readonly categories = signal<Category[]>([]);
-    protected readonly games = signal<Game[]>([]);
+    protected readonly products = signal<Product[]>([]);
     protected readonly filterCategory = signal<Category | null>(null);
     protected readonly filterTitle = signal<string>('');
 
-    protected readonly gameService = inject(GameService);
+    protected readonly productService = inject(ProductService);
     protected readonly categoryService = inject(CategoryService);
     protected readonly dialog = inject(MatDialog);
 
     ngOnInit(): void {
-        this.gameService.getGames().subscribe((games) => this.games.set(games));
+        this.productService.getProducts().subscribe((products) => this.products.set(products));
 
         this.categoryService
             .getCategories()
@@ -61,13 +61,13 @@ export class GameListPage implements OnInit {
         const categoryId =
             this.filterCategory() != null ? this.filterCategory().id : null;
 
-        this.gameService
-            .getGames(title, categoryId)
-            .subscribe((games) => this.games.set(games));
+        this.productService
+            .getProducts(title, categoryId)
+            .subscribe((products) => this.products.set(products));
     }
 
-    createGame() {
-        const dialogRef = this.dialog.open(GameEditComponent, {
+    createProduct() {
+        const dialogRef = this.dialog.open(ProductEditComponent, {
             data: {},
         });
 
@@ -77,9 +77,9 @@ export class GameListPage implements OnInit {
         });
     }
 
-    editGame(game: Game) {
-        const dialogRef = this.dialog.open(GameEditComponent, {
-            data: { game: game },
+    editProduct(product: Product) {
+        const dialogRef = this.dialog.open(ProductEditComponent, {
+            data: { product: product },
         });
 
         dialogRef.afterClosed().subscribe((result) => {

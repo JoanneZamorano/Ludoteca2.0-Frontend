@@ -1,0 +1,18 @@
+<div class="container">
+    <mat-card>
+        <div class="photo">
+            <img [src]="'img/' + product().image"
+                 [alt]="product().title">
+        </div>
+        <div class="detail">
+            <div class="title">{{product().title}}</div>
+            <div class="properties">
+                <div><i>Edad recomendada: </i>+{{product().age}}</div>
+                <div><i>Categoría: </i>{{product().category.name}}</div>
+                <div><i>Subcategoría: </i>{{product().category.subcategory}}</div>
+                <div><i>Autor: </i>{{product().author.name}}</div>
+                <div><i>Nacionalidad: </i>{{product().author.nationality}}</div>
+            </div>
+        </div>
+    </mat-card>
+</div>

@@ -1,6 +1,6 @@
 import { Injectable, inject }  from "@angular/core";
 import { Observable } from "rxjs";
-import { Game } from "./model/Game";
+import { Product } from "./model/Product";
 import { HttpClient } from "@angular/common/http";
 import { environment } from "../../environments/environment";
 
@@ -8,21 +8,21 @@ import { environment } from "../../environments/environment";
 @Injectable({
 providedIn: 'root',
 })
-export class GameService {
+export class ProductService {
     protected readonly http = inject(HttpClient);
 
-        private baseUrl = `${environment.apiUrl}/game`;
+        private baseUrl = `${environment.apiUrl}/product`;
 
 
-    getGames(title?: string, categoryId?: number): Observable<Game[]> {
-        return this.http.get<Game[]>(this.composeFindUrl(title, categoryId));
+    getProducts(title?: string, categoryId?: number): Observable<Product[]> {
+        return this.http.get<Product[]>(this.composeFindUrl(title, categoryId));
     }
 
-    saveGame(game: Game): Observable<void> {
-        const { id } = game;
+    saveProduct(product: Product): Observable<void> {
+        const { id } = product;
         const url = id ? `${this.baseUrl}/${id}` : this.baseUrl;
 
-        return this.http.put<void>(url, game);
+        return this.http.put<void>(url, product);
     }
 
     private composeFindUrl(title?: string, categoryId?: number): string {
