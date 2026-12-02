@@ -34,6 +34,7 @@ import { ProductItemComponent } from './product-item/product-item';
 })
 export class ProductListPage implements OnInit {
     protected readonly categories = signal<Category[]>([]);
+    protected readonly uniqueCategories = signal<Category[]>([]);
     protected readonly products = signal<Product[]>([]);
     protected readonly filterCategory = signal<Category | null>(null);
     protected readonly filterTitle = signal<string>('');
@@ -45,9 +46,14 @@ export class ProductListPage implements OnInit {
     ngOnInit(): void {
         this.productService.getProducts().subscribe((products) => this.products.set(products));
 
-        this.categoryService
-            .getCategories()
-            .subscribe((categories) => this.categories.set(categories));
+        this.categoryService.getCategories().subscribe((categories) => {
+            const unique = categories.filter(
+                (category, index, self) =>
+                    index === self.findIndex(c => c.name === category.name)
+            );
+
+            this.uniqueCategories.set(unique);
+        });;
     }
 
     onCleanFilter(): void {
