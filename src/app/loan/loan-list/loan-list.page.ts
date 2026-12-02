@@ -5,8 +5,8 @@ import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { LoanEditComponent } from '../loan-edit/loan-edit.component';
 import { LoanService } from '../loan.service';
 import { Loan } from '../model/loan';
-import { GameService } from '../../game/game';
-import { Game } from '../../game/model/Game';
+import { ProductService } from '../../product/product';
+import { Product } from '../../product/model/Product';
 import { ClientService } from '../../client/client.service';
 import { Client } from '../../client/model/client';
 import { Pageable } from '../../page/pageable';
@@ -44,25 +44,25 @@ export class LoanListPage implements OnInit {
     totalElements: number = 0;
 
     dataSource = new MatTableDataSource<Loan>();
-    displayedColumns: string[] = ['id', 'game', 'client', 'startDate', 'endDate', 'action'];
+    displayedColumns: string[] = ['id','category', 'product', 'client', 'startDate', 'endDate', 'action'];
 
     protected readonly loans = signal<Loan[]>([]);
-    protected readonly games = signal<Game[]>([]);
+    protected readonly products = signal<Product[]>([]);
     protected readonly clients = signal<Client[]>([]);
     protected readonly startDate = signal<string>('');
     protected readonly endDate = signal<string>('');
-    protected readonly filterGameId = signal<number | null>(null);
+    protected readonly filterProductId = signal<number | null>(null);
     protected readonly filterClientId = signal<number | null>(null);
     protected readonly filterDate = signal<Date | null>(null);
 
     protected readonly loanService = inject(LoanService);
-    protected readonly gameService = inject(GameService);
+    protected readonly productService = inject(ProductService);
     protected readonly clientService = inject(ClientService);
     protected readonly dialog = inject(MatDialog);
 
     ngOnInit(): void {
         this.loadPage();
-        this.gameService.getGames().subscribe((games) => this.games.set(games));
+        this.productService.getProducts().subscribe((products) => this.products.set(products));
         this.clientService.getClients().subscribe((clients) => this.clients.set(clients));
     }
 
@@ -83,7 +83,7 @@ export class LoanListPage implements OnInit {
             pageable.pageNumber = event.pageIndex;
         }
 
-        this.loanService.getLoans(pageable, this.filterGameId(), this.filterClientId(), this.toText(this.filterDate())).subscribe((data) => {
+        this.loanService.getLoans(pageable, this.filterProductId(), this.filterClientId(), this.toText(this.filterDate())).subscribe((data) => {
             this.dataSource.data = data.content;
             this.pageNumber = data.pageable.pageNumber;
             this.pageSize = data.pageable.pageSize;
@@ -98,7 +98,7 @@ export class LoanListPage implements OnInit {
     }
 
     onCleanFilter() {
-        this.filterGameId.set(null);
+        this.filterProductId.set(null);
         this.filterClientId.set(null);
         this.filterDate.set(null);
         this.onSearch();

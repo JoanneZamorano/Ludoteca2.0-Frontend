@@ -17,8 +17,8 @@ export class LoanService {
     
 
 
-    getLoans(pageable: Pageable, idGame: number | null, idClient: number | null, date: string | null): Observable<PaginatedData<Loan>> {
-        return this.http.post<PaginatedData<Loan>>(this.baseUrl, { pageable: pageable, idGame: idGame, idClient: idClient, date: date });
+    getLoans(pageable: Pageable, idProduct: number | null, idClient: number | null, date: string | null): Observable<PaginatedData<Loan>> {
+        return this.http.post<PaginatedData<Loan>>(this.baseUrl, { pageable: pageable, idProduct: idProduct, idClient: idClient, date: date });
     }
 
     saveLoan(loan: Loan): Observable<Loan> {

@@ -1,7 +1,7 @@
 import { Author } from "../../author/model/author";
 import { Category } from "../../category/model/category";
 
-export interface Game {
+export interface Product {
     id: number;
     title: string;
     age: number;

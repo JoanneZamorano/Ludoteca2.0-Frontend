@@ -9,6 +9,9 @@ import { CategoryService } from '../category.service';
 import { MatDialog } from '@angular/material/dialog';
 import { CategoryEditComponent } from '../category-edit/category-edit.component';
 import { DialogConfirmationComponent } from '../../core/dialog-confirmation/dialog-confirmation.component';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
+import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'app-category-list',
@@ -17,39 +20,65 @@ import { DialogConfirmationComponent } from '../../core/dialog-confirmation/dial
         MatButtonModule,
         MatIconModule,
         MatTableModule,
-        CommonModule
+        CommonModule,
+        MatFormFieldModule,
+        MatSelectModule,
+        FormsModule
     ],
     templateUrl: './category-list.page.html',
     styleUrl: './category-list.page.scss'
 })
-export class CategoryListPage implements OnInit{
+export class CategoryListPage implements OnInit {
 
   dataSource = new MatTableDataSource<Category>();
-  displayedColumns: string[] = ['id', 'name', 'action'];
+
+  selectedCategoryName = '';
+
+  categories: Category[] = [];
+
+  displayedColumns: string[] = ['id', 'name', 'subcategory', 'action'];
 
   protected readonly CategoryService = inject(CategoryService);
   protected readonly dialog = inject(MatDialog);
 
   loadData(): void {
-    this.CategoryService.getCategories().subscribe(
-      categories => this.dataSource.data = categories
-    );
+    this.CategoryService.getCategories().subscribe(categories => {
+      this.categories = categories;
+      this.dataSource.data = categories;
+    });
   }
 
   ngOnInit(): void {
     this.loadData();
   }
 
-  createCategory() {    
+  filter(): void {
+
+    if (!this.selectedCategoryName) {
+      this.dataSource.data = this.categories;
+      return;
+    }
+
+    this.dataSource.data = this.categories.filter(
+      category => category.name === this.selectedCategoryName
+    );
+  }
+
+  clearFilters(): void {
+    this.selectedCategoryName = '';
+    this.dataSource.data = this.categories;
+  }
+
+  createCategory() {
     const dialogRef = this.dialog.open(CategoryEditComponent, {
       data: {}
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      if(!result) return;
+      if (!result) return;
       this.loadData();
-    });    
-  }  
+    });
+  }
 
   editCategory(category: Category) {
     const dialogRef = this.dialog.open(CategoryEditComponent, {
@@ -57,22 +86,25 @@ export class CategoryListPage implements OnInit{
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      if(!result) return;
+      if (!result) return;
       this.loadData();
     });
   }
 
-  deleteCategory(category: Category) {    
+  deleteCategory(category: Category) {
     const dialogRef = this.dialog.open(DialogConfirmationComponent, {
-      data: { title: "Eliminar categoría", description: "Atención si borra la categoría se perderán sus datos.<br> ¿Desea eliminar la categoría?" }
+      data: {
+        title: 'Eliminar categoría',
+        description: 'Atención si borra la categoría se perderán sus datos.<br> ¿Desea eliminar la categoría?'
+      }
     });
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        this.CategoryService.deleteCategory(category.id).subscribe(result => {
+        this.CategoryService.deleteCategory(category.id).subscribe(() => {
           this.loadData();
-        }); 
+        });
       }
     });
-  }  
+  }
 }
