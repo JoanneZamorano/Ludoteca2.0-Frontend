@@ -42,6 +42,15 @@
             </mat-select>
             <mat-error>El autor no puede estar vacío</mat-error>
         </mat-form-field>
+
+    
+            <mat-form-field>
+                <mat-label>Cantidad</mat-label>
+                <input type="number" matInput placeholder="Cantidad" [(ngModel)]="cantidad" name="cantidad"  [min]="0" required>
+                <mat-error>La edad no puede estar vacía</mat-error>
+            </mat-form-field>
+
+        
     </form>
 
     <div class="buttons">

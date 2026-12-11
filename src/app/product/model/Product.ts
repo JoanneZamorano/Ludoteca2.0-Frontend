@@ -8,4 +8,5 @@ export interface Product {
     category: Category;
     author: Author;
     image?: string;
+    cantidad: number;
 }

@@ -11,12 +11,13 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
+import {MatIconModule} from '@angular/material/icon'
 //import { validateFields } from '../../core/helpers/validateFields';
 
 @Component({
     selector: 'app-product-edit',
     standalone: true,
-    imports: [FormsModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatSelectModule ],
+    imports: [MatIconModule, FormsModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatSelectModule ],
     templateUrl: './product-edit.html',
     styleUrl: './product-edit.scss'
 })
@@ -28,6 +29,7 @@ export class ProductEditComponent implements OnInit {
     protected readonly authorId = signal<number | null>(null);
     protected readonly categories = signal<Category[]>([]);
     protected readonly authors = signal<Author[]>([]);
+    protected readonly cantidad = signal<number | null>(null);
 
     protected readonly dialogRef = inject(MatDialogRef<ProductEditComponent>);
     protected readonly data = inject(MAT_DIALOG_DATA);
@@ -53,6 +55,8 @@ export class ProductEditComponent implements OnInit {
             this.authors.set(auts);
             this.authorId.set(initialData?.author?.id ?? null);
         });
+
+        this.cantidad.set(initialData?.cantidad ?? 1);
     }
 
     onSave() {
@@ -61,9 +65,10 @@ export class ProductEditComponent implements OnInit {
         const age = this.age(); 
         const categoryId = this.categoryId(); 
         const authorId = this.authorId(); 
+        const cantidad = this.cantidad();
 
-        const requiredFields = ["title", "age", "categoryId", "authorId"] as const
-        const data = { title, age, categoryId, authorId }
+        const requiredFields = ["title", "age", "categoryId", "authorId", "cantidad"] as const
+        const data = { title, age, categoryId, authorId, cantidad }
 
         /*if (!validateFields(data, requiredFields)) {
             return;
@@ -75,6 +80,7 @@ export class ProductEditComponent implements OnInit {
             age,
             category: this.categories().find(c => c.id === categoryId) ?? null,
             author: this.authors().find(a => a.id === authorId) ?? null,
+            cantidad,
         } as Product;
         this.productService.saveProduct(product).subscribe(() => {
             this.dialogRef.close(true);
