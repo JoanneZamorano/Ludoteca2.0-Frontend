@@ -2,8 +2,8 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { LoanService } from '../loan.service';
 import { Loan } from '../model/loan';
-import { GameService } from '../../game/game';
-import { Game } from '../../game/model/Game';
+import { ProductService } from '../../product/product';
+import { Product } from '../../product/model/Product';
 import { ClientService } from '../../client/client.service';
 import { Client } from '../../client/model/client';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -25,15 +25,15 @@ export class LoanEditComponent implements OnInit {
     protected readonly loanService = inject(LoanService);
     protected readonly dialogRef = inject(MatDialogRef<LoanEditComponent>);
     protected readonly data = inject(MAT_DIALOG_DATA)  as { loan?: Loan }
-    protected readonly gameService = inject(GameService);
+    protected readonly productService = inject(ProductService);
     protected readonly clientService = inject(ClientService);
 
     protected readonly id = signal<number | null>(null);
-    protected readonly gameId = signal<number | null>(null);
+    protected readonly productId = signal<number | null>(null);
     protected readonly clientId = signal<number | null>(null);
     protected readonly startDate = signal<Date | null>(null);
     protected readonly endDate = signal<Date | null>(null);
-    protected readonly games = signal<Game[]>([]);
+    protected readonly products = signal<Product[]>([]);
     protected readonly clients = signal<Client[]>([]);
     protected readonly errorMessage = signal<string | null>(null);
 
@@ -74,9 +74,9 @@ export class LoanEditComponent implements OnInit {
     loadFormData(initialData: Loan | null) {
         this.id.set(initialData?.id ?? null);
 
-        this.gameService.getGames().subscribe((gams) => {
-            this.games.set(gams);
-            this.gameId.set(initialData?.game?.id ?? null);
+        this.productService.getProducts().subscribe((products) => {
+            this.products.set(products);
+            this.productId.set(initialData?.product?.id ?? null);
         });
 
         this.clientService.getClients().subscribe((clis) => {
@@ -90,13 +90,13 @@ export class LoanEditComponent implements OnInit {
 
     onSave() {
         const id = this.id();
-        const gameId = this.gameId();
+        const producId = this.productId();
         const clientId = this.clientId();
         const startDate = this.toText(this.startDate());
         const endDate = this.toText(this.endDate());
 
-        const requiredFields = ["gameId", "clientId", "startDate", "endDate"] as const
-        const data = { gameId, clientId, startDate, endDate }
+        const requiredFields = ["productId", "clientId", "startDate", "endDate"] as const
+        const data = { producId, clientId, startDate, endDate }
 
         if (!validateFields(data, requiredFields)) {
             return;
@@ -104,7 +104,7 @@ export class LoanEditComponent implements OnInit {
 
         const loan = {
             id,
-            game: this.games().find(g => g.id === gameId) ?? null,
+            product: this.products().find(p => p.id === producId) ?? null,
             client: this.clients().find(c => c.id === clientId) ?? null,
             startDate,
             endDate,
@@ -130,8 +130,8 @@ export class LoanEditComponent implements OnInit {
                 this.errorMessage.set('La fecha de devolución no puede ser anterior a la fecha de préstamo');
         } else if (message?.includes('14 días')) {
                 this.errorMessage.set('El préstamo no puede superar los 14 días');
-        } else if (message?.includes('Juego no disponible')) {
-                this.errorMessage.set('El juego ya está prestado en las fechas seleccionadas');
+        } else if (message?.includes('Producto no disponible')) {
+                this.errorMessage.set('El producto ya está prestado en las fechas seleccionadas');
         } else if (message?.includes('2 préstamos')) {
                 this.errorMessage.set('El cliente ya tiene 2 préstamos en las fechas seleccionadas');
          } else if (message?.includes('fin de semana')) {

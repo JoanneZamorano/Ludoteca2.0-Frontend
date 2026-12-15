@@ -5,9 +5,9 @@
         <form>     
             <mat-form-field>
                 <mat-label>Título del juego</mat-label>
-                <mat-select disableRipple [(ngModel)]="filterGameId" name="filterGame">
-                    @for (game of games(); track game.id) {
-                        <mat-option [value]="game.id">{{ game.title }}</mat-option>
+                <mat-select disableRipple [(ngModel)]="filterProductId" name="filterGame">
+                    @for (product of products(); track product.id) {
+                        <mat-option [value]="product.id">{{ product.title }}</mat-option>
                     }
                 </mat-select>
             </mat-form-field>
@@ -41,9 +41,14 @@
             <mat-cell *matCellDef="let element"> {{element.id}} </mat-cell>
         </ng-container>
 
-        <ng-container matColumnDef="game">
-            <mat-header-cell *matHeaderCellDef> Nombre del juego  </mat-header-cell>
-            <mat-cell *matCellDef="let element"> {{element.game.title}} </mat-cell>
+        <ng-container matColumnDef="category">
+            <mat-header-cell *matHeaderCellDef>Categoría</mat-header-cell>
+            <mat-cell *matCellDef="let element">{{ element.product?.category?.name }}</mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="product">
+            <mat-header-cell *matHeaderCellDef> Nombre del Producto  </mat-header-cell>
+            <mat-cell *matCellDef="let element"> {{element.product?.title}} </mat-cell>
         </ng-container>
 
         <ng-container matColumnDef="client">

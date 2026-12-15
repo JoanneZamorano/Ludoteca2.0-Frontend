@@ -54,7 +54,7 @@ export class Login {
     if (role === 'ADMIN') {
       this.router.navigate(['/authors']);
     } else {
-      this.router.navigate(['/games']);
+      this.router.navigate(['/products']);
     }
 
   }

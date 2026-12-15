@@ -1,25 +1,86 @@
 <div class="container">
     @if (id()) {
-        <h1>Modificar categoría</h1>
+        <h1>Modificar Subcategoría</h1>
     } @else {
-        <h1>Crear categoría</h1>
+        <h1>Crear Subcategoría</h1>
     }
 
     <form>
+
         <mat-form-field>
             <mat-label>Identificador</mat-label>
-            <input type="text" matInput placeholder="Identificador" [(ngModel)]="id" name="id" disabled>
+            <input
+                type="text"
+                matInput
+                placeholder="Identificador"
+                [(ngModel)]="id"
+                name="id"
+                disabled>
         </mat-form-field>
 
         <mat-form-field>
-            <mat-label>Nombre</mat-label>
-            <input type="text" matInput placeholder="Nombre de categoría" [(ngModel)]="name" name="name" required>
-            <mat-error>El nombre no puede estar vacío</mat-error>
+
+            <mat-label>Categoría</mat-label>
+
+            <mat-select
+                [ngModel]="name()"
+                (ngModelChange)="name.set($event)"
+                name="name"
+                required>
+
+                <mat-option value="GAME">
+                    Juego
+                </mat-option>
+
+                <mat-option value="BOOK">
+                    Libro
+                </mat-option>
+
+                <mat-option value="MOVIE">
+                    Película
+                </mat-option>
+
+                <mat-option value="MUSIC">
+                    Música
+                </mat-option>
+
+            </mat-select>
+
+            <mat-error>
+                La categoría no puede estar vacía
+            </mat-error>
+
         </mat-form-field>
+
+        <mat-form-field>
+
+            <mat-label>Subcategoría</mat-label>
+
+            <input
+                type="text"
+                matInput
+                placeholder="Nombre de la subcategoría"
+                [ngModel]="subcategory()"
+                (ngModelChange)="subcategory.set($event)"
+                name="subcategory"
+                required>
+
+            <mat-error>
+                La subcategoría no puede estar vacía
+            </mat-error>
+
+        </mat-form-field>
+
     </form>
 
     <div class="buttons">
-        <button mat-stroked-button (click)="onClose()">Cerrar</button>
-        <button mat-flat-button color="primary" (click)="onSave()">Guardar</button>
+        <button mat-stroked-button (click)="onClose()">
+            Cerrar
+        </button>
+
+        <button mat-flat-button color="primary" (click)="onSave()">
+            Guardar
+        </button>
     </div>
+
 </div>

@@ -12,17 +12,17 @@
         </mat-form-field>
 
         <mat-form-field>
-            <mat-label>Nombre del juego</mat-label>
+            <mat-label>Nombre del producto</mat-label>
             <mat-select disableRipple 
-                 [ngModel]="gameId()"
-                 (ngModelChange)="gameId.set($event)"
+                 [ngModel]="productId()"
+                 (ngModelChange)="productId.set($event)"
                  name="game"
                  required>
-                @for (gam of games(); track gam.id) {
-                    <mat-option [value]="gam.id">{{gam.title}}</mat-option>
+                @for (product of products(); track product.id) {
+                    <mat-option [value]="product.id">{{product.title}}</mat-option>
                 }
             </mat-select>
-            <mat-error>El nombre del juego no puede estar vacío</mat-error>
+            <mat-error>El nombre del producto no puede estar vacío</mat-error>
         </mat-form-field>
 
         <mat-form-field>

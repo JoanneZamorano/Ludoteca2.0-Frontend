@@ -1,7 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { GameService } from '../game';
-import { Game } from '../model/Game';
+import { ProductService } from '../product';
+import { Product } from '../model/Product';
 import { AuthorService } from '../../author/author.service';
 import { Author } from '../../author/model/author';
 import { CategoryService } from '../../category/category.service';
@@ -14,13 +14,13 @@ import { MatSelectModule } from '@angular/material/select';
 //import { validateFields } from '../../core/helpers/validateFields';
 
 @Component({
-    selector: 'app-game-edit',
+    selector: 'app-product-edit',
     standalone: true,
     imports: [FormsModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatSelectModule ],
-    templateUrl: './game-edit.html',
-    styleUrl: './game-edit.scss'
+    templateUrl: './product-edit.html',
+    styleUrl: './product-edit.scss'
 })
-export class GameEditComponent implements OnInit {
+export class ProductEditComponent implements OnInit {
     protected readonly id = signal<number | null>(null);
     protected readonly title = signal<string | null>(null);
     protected readonly age = signal<number | null>(null);
@@ -29,17 +29,17 @@ export class GameEditComponent implements OnInit {
     protected readonly categories = signal<Category[]>([]);
     protected readonly authors = signal<Author[]>([]);
 
-    protected readonly dialogRef = inject(MatDialogRef<GameEditComponent>);
+    protected readonly dialogRef = inject(MatDialogRef<ProductEditComponent>);
     protected readonly data = inject(MAT_DIALOG_DATA);
-    protected readonly gameService = inject(GameService);
+    protected readonly productService = inject(ProductService);
     protected readonly categoryService = inject(CategoryService);
     protected readonly authorService = inject(AuthorService);
 
     ngOnInit(): void {
-        this.loadFormData(this.data.game ?? null);
+        this.loadFormData(this.data.product ?? null);
     }
 
-    loadFormData(initialData: Game | null): void {
+    loadFormData(initialData: Product | null): void {
         this.id.set(initialData?.id ?? null);
         this.title.set(initialData?.title ?? null);
         this.age.set(initialData?.age ?? null);
@@ -69,14 +69,14 @@ export class GameEditComponent implements OnInit {
             return;
         }*/
 
-        const game = {
+        const product = {
             id,
             title,
             age,
             category: this.categories().find(c => c.id === categoryId) ?? null,
             author: this.authors().find(a => a.id === authorId) ?? null,
-        } as Game;
-        this.gameService.saveGame(game).subscribe(() => {
+        } as Product;
+        this.productService.saveProduct(product).subscribe(() => {
             this.dialogRef.close(true);
         });
     }

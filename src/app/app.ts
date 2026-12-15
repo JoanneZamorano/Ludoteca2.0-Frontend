@@ -11,5 +11,5 @@
         styleUrl: './app.scss'
     })
     export class App {
-        protected readonly title = signal('Tutorial de Angular');
+        protected readonly title = signal('Ludoteca');
     }
