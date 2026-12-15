@@ -1,34 +1,114 @@
 <mat-toolbar>
-    <mat-toolbar-row>
-        <div class="header_container">
-            <div class="header_title">              
-                <mat-icon>storefront</mat-icon> Ludoteca Tan
-            </div>
+  <mat-toolbar-row>
 
-            <div class="header_separator"> | </div>
+    <div class="header_container">
 
-            <div class="header_menu">
-                <div class="header_button">
-                    <a routerLink="/products" routerLinkActive="active">Catálogo</a>
-                </div>
-                <div class="header_button">
-                    <a routerLink="/categories" routerLinkActive="active">Categorías</a>
-                </div>
-                <div class="header_button">
-                    <a routerLink="/authors" routerLinkActive="active">Autores</a>
-                </div>
+      <div class="header_title">
+        <mat-icon>storefront</mat-icon>
+        Ludoteca Tan
+      </div>
 
-                <div class="header_button">
-                    <a routerLink="/clients" routerLinkActive="active">Clientes</a>
-                </div>
-                <div class="header_button">
-                    <a routerLink="/loans" routerLinkActive="active">Préstamos</a>
-                </div>
-            </div>
+      <div class="header_separator">
+        |
+      </div>
 
-            <div class="header_login">
-                <mat-icon>account_circle</mat-icon> Sign in
-            </div>
+      <div class="header_menu">
+
+        <div class="header_button">
+            <a routerLink="/products" routerLinkActive="active">
+              Catálogo
+            </a>
         </div>
-    </mat-toolbar-row>
+
+        <div class="header_button">
+          @if (role === 'ADMIN') {
+            <a routerLink="/categories" routerLinkActive="active">
+              Categorías
+            </a>
+          }
+        </div>
+
+        <div class="header_button">
+          @if (role === 'ADMIN') {
+            <a routerLink="/authors" routerLinkActive="active">
+              Autores
+            </a>
+          }
+        </div>
+
+        <div class="header_button">
+          @if (role === 'ADMIN') {
+            <a routerLink="/clients" routerLinkActive="active">
+              Clientes
+            </a>
+          }
+        </div>
+
+        <div class="header_button">
+          @if (role === 'ADMIN') {
+            <a routerLink="/loans" routerLinkActive="active">
+              Préstamos
+            </a>
+          }
+        </div>
+
+      </div>
+
+      <div class="header_login">
+
+        @if (!isLogged()) {
+
+          <mat-icon>account_circle</mat-icon>
+
+          <a
+            routerLink="/login"
+            routerLinkActive="active">
+
+            Sign In
+
+          </a>
+
+        }
+
+        @if (isLogged()) {
+
+          <div class="user-menu">
+
+            <button
+              class="user-button"
+              (click)="toggleMenu()">
+
+              <mat-icon>account_circle</mat-icon>
+
+              {{ username }}
+
+              ▼
+
+            </button>
+
+            @if (menuOpen) {
+
+              <div class="dropdown">
+
+                <button
+                  class="logout-button"
+                  (click)="logout()">
+
+                  Cerrar sesión
+
+                </button>
+
+              </div>
+
+            }
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+  </mat-toolbar-row>
 </mat-toolbar>
